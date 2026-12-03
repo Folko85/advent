@@ -42,3 +42,5 @@ bin/
 .DS_Store
 /.idea/
 /.kotlin/errors/errors-1733523080130.log
+/.kotlin/
+/.veai/
