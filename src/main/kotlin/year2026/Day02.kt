@@ -18,6 +18,7 @@ fun main() {
         }
     }
 
+
     fun part1() {
 
         val program: CharArray = File("src/main/resources/year2026/day2_input.txt").bufferedReader()
@@ -37,10 +38,32 @@ fun main() {
     }
 
     fun part2() {
+        val oldProgram: List<Char> = File("src/main/resources/year2026/day2_input.txt").bufferedReader()
+            .readLine()
+            .toCharArray().toList()
 
+        val groupedChars: Map<Char, Int> = oldProgram.groupingBy { it }.eachCount()
+
+        val newProgram = "r".repeat(groupedChars['r'] ?: 0) +
+                "v".repeat(groupedChars['v'] ?: 0) +
+                "b".repeat(groupedChars['b'] ?: 0) +
+                "g".repeat(groupedChars['g'] ?: 0) +
+                "y".repeat(groupedChars['y'] ?: 0) +
+                "o".repeat(groupedChars['o'] ?: 0)
+
+        var result = 0
+        var previousSymbol = 'r'
+        for (i in newProgram.indices) {
+            val nextSymbol = newProgram[i]
+            val previousValue = mapping[previousSymbol]!!
+            val nextValue = mapping[nextSymbol]!!
+            result += findPath(previousValue, nextValue)
+            previousSymbol = nextSymbol
+        }
+        println(result)
 
     }
 
     part1()
-//    part2()
+    part2()
 }
